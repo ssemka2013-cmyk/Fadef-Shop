@@ -3,177 +3,233 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FADED SHOP</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#090909;color:white;
- font-family:Arial,sans-serif;
- padding:18px;max-width:650px;margin:auto
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #0b0b12;
+  color: white;
+  font-family: Arial, sans-serif;
 }
-header{
- background:#171717;border:1px solid #333;
- border-radius:18px;padding:24px;margin-bottom:22px
+header {
+  text-align: center;
+  padding: 28px 15px;
+  background: linear-gradient(135deg,#17172a,#29204a);
 }
-.logo{font-size:27px;font-weight:900;letter-spacing:3px}
-.logo span{color:#888}
-.sub{color:#999;font-size:13px;margin-top:8px}
-h2{font-size:19px;margin:22px 0 14px}
-input{
- width:100%;padding:15px;border-radius:12px;
- background:#181818;border:1px solid #333;
- color:white;font-size:15px;margin:12px 0
+header h1 { margin: 0; font-size: 30px; letter-spacing: 3px; }
+header p { color: #aaa; margin-bottom: 0; }
+main { max-width: 700px; margin: auto; padding: 18px; }
+h2 { margin-top: 28px; }
+.product {
+  background: #181824;
+  border: 1px solid #303044;
+  border-radius: 14px;
+  padding: 16px;
+  margin: 12px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.product{
- background:#171717;border:1px solid #333;
- border-radius:15px;padding:14px;min-width:0
+.product strong { display: block; margin-bottom: 5px; }
+.price { color: #b7a0ff; font-weight: bold; white-space: nowrap; }
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 15px;
+  background: #7654e8;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
 }
-.picture{
- height:105px;background:#222;border-radius:12px;
- display:flex;align-items:center;justify-content:center;
- font-size:45px;margin-bottom:12px
+button:active { opacity: .8; }
+.cart {
+  background: #181824;
+  border: 1px solid #38334e;
+  border-radius: 14px;
+  padding: 18px;
+  margin-top: 30px;
 }
-.name{font-weight:bold;font-size:14px;min-height:34px}
-.price{font-weight:bold;font-size:18px;margin:12px 0}
-button{
- border:0;border-radius:10px;padding:12px;
- cursor:pointer;font-weight:bold
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #303044;
 }
-.add{background:white;color:black;width:100%}
-.cart{
- background:#171717;border:1px solid #333;
- border-radius:16px;padding:17px;margin-top:25px
+.cart-item button {
+  padding: 5px 9px;
+  margin-left: 5px;
+  background: #38334e;
 }
-.cartrow{
- display:flex;justify-content:space-between;
- align-items:center;gap:8px;padding:12px 0;
- border-bottom:1px solid #333;font-size:13px
-}
-.controls{display:flex;align-items:center;gap:8px}
-.controls button{background:#333;color:white;padding:7px 11px}
-.total{
- display:flex;justify-content:space-between;
- font-size:20px;font-weight:bold;margin:20px 0
-}
-.order{width:100%;background:white;color:black;font-size:15px}
-.muted{color:#888;font-size:12px}
-footer{text-align:center;color:#666;font-size:12px;margin:25px}
+.total { font-size: 20px; font-weight: bold; margin: 18px 0; }
+.checkout { width: 100%; padding: 15px; font-size: 16px; }
+.empty { color: #999; }
+footer { text-align: center; padding: 25px; color: #777; font-size: 13px; }
 </style>
 </head>
 <body>
 
 <header>
- <div class="logo">FADED <span>SHOP</span></div>
- <h1>Твой цифровой магазин.</h1>
- <div class="sub">DIGITAL GOODS · PREMIUM EXPERIENCE</div>
+  <h1>FADED SHOP</h1>
+  <p>Твой цифровой магазин 💜</p>
 </header>
 
-<h2>Каталог товаров</h2>
-<input id="search" placeholder="⌕ Поиск товаров...">
+<main>
+  <h2>💎 Telegram Premium</h2>
+  <div id="premium"></div>
 
-<div class="grid" id="products"></div>
+  <h2>⭐ Telegram Stars</h2>
+  <div id="stars"></div>
 
-<section class="cart">
- <h2>🛒 Корзина</h2>
- <div id="cart">Корзина пока пустая</div>
- <div class="total">
-  <span>Итого:</span>
-  <span>⭐ <span id="total">0</span></span>
- </div>
- <button class="order" onclick="checkout()">
-  ОФОРМИТЬ ЗАКАЗ
- </button>
- <p class="muted" style="text-align:center">
-  Оплата будет подключена после настройки Telegram-бота.
- </p>
-</section>
+  <section class="cart">
+    <h2>🛒 Корзина</h2>
+    <div id="cart"><p class="empty">Корзина пока пустая</p></div>
+    <div class="total">Итого: <span id="total">0,00 BYN</span></div>
+    <button class="checkout" onclick="checkout()">
+      Оформить заказ
+    </button>
+  </section>
+</main>
 
-<footer>FADED SHOP © 2026</footer>
+<footer>
+  FADED SHOP © 2026
+</footer>
 
 <script>
-const goods=[
- {id:1,name:"Обои Premium",emoji:"🖼️",price:15},
- {id:2,name:"Набор иконок",emoji:"🎨",price:25},
- {id:3,name:"Шаблоны дизайна",emoji:"✨",price:35},
- {id:4,name:"Планировщик",emoji:"📓",price:20},
- {id:5,name:"Пакет оформления",emoji:"💎",price:45},
- {id:6,name:"Цифровой набор",emoji:"📦",price:30}
+const products = [
+  { id: 1, name: "Telegram Premium — 1 месяц", price: 13.00, category: "premium" },
+  { id: 2, name: "Telegram Premium — 3 месяца", price: 45.36, category: "premium" },
+  { id: 3, name: "Telegram Premium — 6 месяцев", price: 59.51, category: "premium" },
+  { id: 4, name: "Telegram Premium — 1 год", price: 107.95, category: "premium" },
+
+  { id: 5, name: "50 Telegram Stars", price: 2.86, category: "stars" },
+  { id: 6, name: "75 Telegram Stars", price: 4.32, category: "stars" },
+  { id: 7, name: "100 Telegram Stars", price: 5.68, category: "stars" },
+  { id: 8, name: "150 Telegram Stars", price: 8.53, category: "stars" },
+  { id: 9, name: "250 Telegram Stars", price: 14.18, category: "stars" },
+  { id: 10, name: "350 Telegram Stars", price: 20.11, category: "stars" },
+  { id: 11, name: "500 Telegram Stars", price: 28.53, category: "stars" }
 ];
 
-let basket={};
+let cart = {};
 
-function showProducts(){
- const q=document.getElementById("search").value.toLowerCase();
- const filtered=goods.filter(x=>x.name.toLowerCase().includes(q));
-
- document.getElementById("products").innerHTML=
- filtered.map(x=>`
- <div class="product">
-  <div class="picture">${x.emoji}</div>
-  <div class="name">${x.name}</div>
-  <div class="price">⭐ ${x.price}</div>
-  <button class="add" onclick="add(${x.id})">
-   Добавить
-  </button>
- </div>
- `).join("");
-
- if(!filtered.length){
-  document.getElementById("products").innerHTML=
-  '<p class="muted">Товары не найдены</p>';
- }
+function money(value) {
+  return value.toFixed(2).replace(".", ",") + " BYN";
 }
 
-function add(id){
- basket[id]=(basket[id]||0)+1;
- showCart();
+function renderProducts(category, elementId) {
+  const container = document.getElementById(elementId);
+
+  products.filter(p => p.category === category).forEach(product => {
+    const item = document.createElement("div");
+    item.className = "product";
+
+    const info = document.createElement("div");
+    const name = document.createElement("strong");
+    name.textContent = product.name;
+
+    const price = document.createElement("span");
+    price.className = "price";
+    price.textContent = money(product.price);
+
+    info.append(name, price);
+
+    const button = document.createElement("button");
+    button.textContent = "Добавить";
+    button.onclick = () => addToCart(product.id);
+
+    item.append(info, button);
+    container.append(item);
+  });
 }
 
-function change(id,amount){
- basket[id]=(basket[id]||0)+amount;
- if(basket[id]<=0)delete basket[id];
- showCart();
+function addToCart(id) {
+  cart[id] = (cart[id] || 0) + 1;
+  renderCart();
 }
 
-function showCart(){
- const selected=goods.filter(x=>basket[x.id]);
- const total=selected.reduce((s,x)=>s+x.price*basket[x.id],0);
-
- document.getElementById("total").textContent=total;
-
- document.getElementById("cart").innerHTML=
- selected.length ? selected.map(x=>`
- <div class="cartrow">
-  <div>
-   ${x.emoji} ${x.name}<br>
-   <span class="muted">⭐ ${x.price} за шт.</span>
-  </div>
-  <div class="controls">
-   <button onclick="change(${x.id},-1)">−</button>
-   <b>${basket[x.id]}</b>
-   <button onclick="change(${x.id},1)">+</button>
-  </div>
- </div>
- `).join(""):'<p class="muted">Корзина пока пустая</p>';
+function changeQuantity(id, amount) {
+  cart[id] = (cart[id] || 0) + amount;
+  if (cart[id] <= 0) delete cart[id];
+  renderCart();
 }
 
-function checkout(){
- const total=goods.reduce((s,x)=>s+x.price*(basket[x.id]||0),0);
- if(!total){
-  alert("Сначала добавь товары в корзину!");
-  return;
- }
- alert("Заказ на ⭐ "+total+
- " сформирован в демо-режиме. Реальная оплата пока не подключена.");
+function renderCart() {
+  const container = document.getElementById("cart");
+  container.innerHTML = "";
+  let total = 0;
+  let hasItems = false;
+
+  products.forEach(product => {
+    const quantity = cart[product.id] || 0;
+    if (!quantity) return;
+
+    hasItems = true;
+    total += product.price * quantity;
+
+    const item = document.createElement("div");
+    item.className = "cart-item";
+
+    const name = document.createElement("span");
+    name.textContent = product.name + " × " + quantity;
+
+    const controls = document.createElement("div");
+    const price = document.createElement("span");
+    price.textContent = money(product.price * quantity);
+
+    const minus = document.createElement("button");
+    minus.textContent = "−";
+    minus.onclick = () => changeQuantity(product.id, -1);
+
+    const plus = document.createElement("button");
+    plus.textContent = "+";
+    plus.onclick = () => changeQuantity(product.id, 1);
+
+    controls.append(price, minus, plus);
+    item.append(name, controls);
+    container.append(item);
+  });
+
+  if (!hasItems) {
+    container.innerHTML = '<p class="empty">Корзина пока пустая</p>';
+  }
+
+  document.getElementById("total").textContent = money(total);
 }
 
-document.getElementById("search").addEventListener("input",showProducts);
+function checkout() {
+  const selected = products.filter(p => cart[p.id]);
 
-showProducts();
-showCart();
+  if (!selected.length) {
+    alert("Сначала добавь товары в корзину!");
+    return;
+  }
+
+  let total = 0;
+  let message = "Здравствуйте! Хочу оформить заказ в FADED SHOP:\n\n";
+
+  selected.forEach(product => {
+    const quantity = cart[product.id];
+    const sum = product.price * quantity;
+    total += sum;
+    message += product.name + " × " + quantity +
+      " — " + money(sum) + "\n";
+  });
+
+  message += "\nИтого: " + money(total);
+  message += "\n\nПожалуйста, уточните оформление заказа.";
+
+  const url = "https://t.me/fadeDx6?text=" + encodeURIComponent(message);
+  window.open(url, "_blank");
+}
+
+renderProducts("premium", "premium");
+renderProducts("stars", "stars");
+renderCart();
 </script>
 
 </body>
-</html> 
+</html>
