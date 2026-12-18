@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FADED SHOP</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090909;color:white;
+ font-family:Arial,sans-serif;
+ padding:18px;max-width:650px;margin:auto
+}
+header{
+ background:#171717;border:1px solid #333;
+ border-radius:18px;padding:24px;margin-bottom:22px
+}
+.logo{font-size:27px;font-weight:900;letter-spacing:3px}
+.logo span{color:#888}
+.sub{color:#999;font-size:13px;margin-top:8px}
+h2{font-size:19px;margin:22px 0 14px}
+input{
+ width:100%;padding:15px;border-radius:12px;
+ background:#181818;border:1px solid #333;
+ color:white;font-size:15px;margin:12px 0
+}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.product{
+ background:#171717;border:1px solid #333;
+ border-radius:15px;padding:14px;min-width:0
+}
+.picture{
+ height:105px;background:#222;border-radius:12px;
+ display:flex;align-items:center;justify-content:center;
+ font-size:45px;margin-bottom:12px
+}
+.name{font-weight:bold;font-size:14px;min-height:34px}
+.price{font-weight:bold;font-size:18px;margin:12px 0}
+button{
+ border:0;border-radius:10px;padding:12px;
+ cursor:pointer;font-weight:bold
+}
+.add{background:white;color:black;width:100%}
+.cart{
+ background:#171717;border:1px solid #333;
+ border-radius:16px;padding:17px;margin-top:25px
+}
+.cartrow{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:8px;padding:12px 0;
+ border-bottom:1px solid #333;font-size:13px
+}
+.controls{display:flex;align-items:center;gap:8px}
+.controls button{background:#333;color:white;padding:7px 11px}
+.total{
+ display:flex;justify-content:space-between;
+ font-size:20px;font-weight:bold;margin:20px 0
+}
+.order{width:100%;background:white;color:black;font-size:15px}
+.muted{color:#888;font-size:12px}
+footer{text-align:center;color:#666;font-size:12px;margin:25px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">FADED <span>SHOP</span></div>
+ <h1>Твой цифровой магазин.</h1>
+ <div class="sub">DIGITAL GOODS · PREMIUM EXPERIENCE</div>
+</header>
+
+<h2>Каталог товаров</h2>
+<input id="search" placeholder="⌕ Поиск товаров...">
+
+<div class="grid" id="products"></div>
+
+<section class="cart">
+ <h2>🛒 Корзина</h2>
+ <div id="cart">Корзина пока пустая</div>
+ <div class="total">
+  <span>Итого:</span>
+  <span>⭐ <span id="total">0</span></span>
+ </div>
+ <button class="order" onclick="checkout()">
+  ОФОРМИТЬ ЗАКАЗ
+ </button>
+ <p class="muted" style="text-align:center">
+  Оплата будет подключена после настройки Telegram-бота.
+ </p>
+</section>
+
+<footer>FADED SHOP © 2026</footer>
+
+<script>
+const goods=[
+ {id:1,name:"Обои Premium",emoji:"🖼️",price:15},
+ {id:2,name:"Набор иконок",emoji:"🎨",price:25},
+ {id:3,name:"Шаблоны дизайна",emoji:"✨",price:35},
+ {id:4,name:"Планировщик",emoji:"📓",price:20},
+ {id:5,name:"Пакет оформления",emoji:"💎",price:45},
+ {id:6,name:"Цифровой набор",emoji:"📦",price:30}
+];
+
+let basket={};
+
+function showProducts(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const filtered=goods.filter(x=>x.name.toLowerCase().includes(q));
+
+ document.getElementById("products").innerHTML=
+ filtered.map(x=>`
+ <div class="product">
+  <div class="picture">${x.emoji}</div>
+  <div class="name">${x.name}</div>
+  <div class="price">⭐ ${x.price}</div>
+  <button class="add" onclick="add(${x.id})">
+   Добавить
+  </button>
+ </div>
+ `).join("");
+
+ if(!filtered.length){
+  document.getElementById("products").innerHTML=
+  '<p class="muted">Товары не найдены</p>';
+ }
+}
+
+function add(id){
+ basket[id]=(basket[id]||0)+1;
+ showCart();
+}
+
+function change(id,amount){
+ basket[id]=(basket[id]||0)+amount;
+ if(basket[id]<=0)delete basket[id];
+ showCart();
+}
+
+function showCart(){
+ const selected=goods.filter(x=>basket[x.id]);
+ const total=selected.reduce((s,x)=>s+x.price*basket[x.id],0);
+
+ document.getElementById("total").textContent=total;
+
+ document.getElementById("cart").innerHTML=
+ selected.length ? selected.map(x=>`
+ <div class="cartrow">
+  <div>
+   ${x.emoji} ${x.name}<br>
+   <span class="muted">⭐ ${x.price} за шт.</span>
+  </div>
+  <div class="controls">
+   <button onclick="change(${x.id},-1)">−</button>
+   <b>${basket[x.id]}</b>
+   <button onclick="change(${x.id},1)">+</button>
+  </div>
+ </div>
+ `).join(""):'<p class="muted">Корзина пока пустая</p>';
+}
+
+function checkout(){
+ const total=goods.reduce((s,x)=>s+x.price*(basket[x.id]||0),0);
+ if(!total){
+  alert("Сначала добавь товары в корзину!");
+  return;
+ }
+ alert("Заказ на ⭐ "+total+
+ " сформирован в демо-режиме. Реальная оплата пока не подключена.");
+}
+
+document.getElementById("search").addEventListener("input",showProducts);
+
+showProducts();
+showCart();
+</script>
+
+</body>
+</html> 
